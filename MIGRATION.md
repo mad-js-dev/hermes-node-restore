@@ -26,6 +26,9 @@ from Jan 1, 2028 with a 7-day warning email.
 4. **gh auth once**: `gh auth login` (GitHub.com -> HTTPS -> Login with browser/device code)
 5. **Restore**: `gh repo clone mad-js-dev/hermes-node-restore ~/restore && bash ~/restore/restore-arm64.sh`
 6. Wait for "DONE" — the gateway comes up and the Discord bot returns on its own.
+7. One extra line after DONE: `npx -y vercel@latest login` (device link, ~1 min)
+   — the backup predates the Vercel setup, so re-auth the CLI. All Vercel state
+   (project, git connection, auto-deploys) lives server-side and survives.
 
 ## Rollback
 Start the old t3.micro again (it is untouched, volume intact). Note: public IPs
