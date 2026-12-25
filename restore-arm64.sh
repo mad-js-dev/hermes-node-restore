@@ -25,7 +25,7 @@ fi
 echo "== 3/8 download migration payload =="
 mkdir -p "$HOME/migrate"
 cd "$HOME/migrate"
-gh release download v1 --repo mad-js-dev/hermes-node-restore --clobber || fail "gh release download failed — check gh auth status"
+gh release download v2 --repo mad-js-dev/hermes-node-restore --clobber || fail "gh release download failed — check gh auth status"
 
 ARCHIVE="$(ls -t migrate-*.tar.gz 2>/dev/null | head -1 || true)"
 [ -n "$ARCHIVE" ] || fail "no migrate-*.tar.gz in $HOME/migrate"
